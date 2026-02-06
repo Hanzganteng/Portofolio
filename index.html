@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Hanz - Kelas 7A</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --biru: #1a73e8;
+            --biru-tua: #0d47a1;
+            --putih: #ffffff;
+            --hitam: #202124;
+            --abu: #f8f9fa;
+            --abu-gelap: #e8eaed;
+            --tiktok: #000000;
+            --tiktok-hover: #25F4EE;
+        }
+
+        body {
+            background-color: var(--abu);
+            color: var(--hitam);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigasi */
+        header {
+            background-color: var(--putih);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--biru);
+        }
+
+        .logo span {
+            color: var(--hitam);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--hitam);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--biru);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Halaman */
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 50px;
+            position: relative;
+        }
+
+        /* Halaman 1 - Beranda */
+        #beranda {
+            background: linear-gradient(135deg, var(--putih) 0%, var(--abu) 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--biru);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tiktok-floating {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            transition: all 0.3s;
+            z-index: 10;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tiktok-floating:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--hitam);
+        }
+
+        .highlight {
+            color: var(--biru);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--biru-tua);
+        }
+
+        .info-list {
+            margin: 25px 0;
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .info-list i {
+            color: var(--biru);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--biru);
+            color: var(--putih);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+            border: 2px solid var(--biru);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--biru);
+        }
+
+        .tiktok-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55);
+            color: var(--putih);
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-left: 10px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .tiktok-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Halaman 2 - Tentang Saya */
+        #tentang {
+            background-color: var(--putih);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            color: var(--hitam);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .page-header h2:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--biru);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .about-card {
+            background-color: var(--abu);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-card i {
+            font-size: 2.5rem;
+            color: var(--biru);
+            margin-bottom: 20px;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--hitam);
+        }
+
+        /* Halaman 3 - Prestasi */
+        #prestasi {
+            background-color: var(--abu);
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .achievement-card {
+            background-color: var(--putih);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .achievement-icon {
+            background-color: var(--biru);
+            color: var(--putih);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .tiktok-achievement .achievement-icon {
+            background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55);
+        }
+
+        .achievement-content {
+            padding: 25px;
+        }
+
+        .achievement-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--hitam);
+        }
+
+        /* Navigasi halaman */
+        .page-nav {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .page-dot {
+            display: block;
+            width: 12px;
+            height: 12px;
+            margin: 15px 0;
+            background-color: var(--abu-gelap);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .page-dot.active {
+            background-color: var(--biru);
+            transform: scale(1.3);
+            border-color: var(--putih);
+        }
+
+        /* Tombol navigasi */
+        .nav-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--biru);
+            color: var(--putih);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .nav-button:hover {
+            background-color: var(--biru-tua);
+            transform: scale(1.1);
+        }
+
+        #prevBtn {
+            right: 90px;
+        }
+
+        /* TikTok Section */
+        .tiktok-section {
+            background-color: var(--hitam);
+            color: var(--putih);
+            padding: 60px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .tiktok-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .tiktok-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tiktok-header i {
+            font-size: 2.5rem;
+            color: var(--putih);
+        }
+
+        .tiktok-header h3 {
+            font-size: 2rem;
+            color: var(--putih);
+        }
+
+        .tiktok-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55);
+            color: var(--putih);
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .tiktok-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(37, 244, 238, 0.3);
+        }
+
+        .tiktok-link i {
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--hitam);
+            color: var(--putih);
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: var(--putih);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-links .tiktok {
+            background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55);
+        }
+
+        .social-links .tiktok:hover {
+            box-shadow: 0 5px 15px rgba(37, 244, 238, 0.4);
+        }
+
+        .social-links .youtube {
+            background-color: #FF0000;
+        }
+
+        .social-links .youtube:hover {
+            background-color: #CC0000;
+        }
+
+        .social-links .twitch {
+            background-color: #9146FF;
+        }
+
+        .social-links .twitch:hover {
+            background-color: #7B3FE4;
+        }
+
+        .social-links .instagram {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+
+        .social-links .instagram:hover {
+            opacity: 0.9;
+        }
+
+        /* Responsif */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .profile-img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .tiktok-floating {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                margin-top: 20px;
+                display: inline-flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--putih);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .page-dot {
+                display: none;
+            }
+
+            .nav-button {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            #prevBtn {
+                right: 80px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .page-header h2 {
+                font-size: 2rem;
+            }
+
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .nav-button {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .cta-button, .tiktok-button {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigasi -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Hanz<span>Portfolio</span></div>
+                <ul class="nav-links">
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang Saya</a></li>
+                    <li><a href="#prestasi">Prestasi</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Navigasi Halaman -->
+    <div class="page-nav">
+        <span class="page-dot active" data-page="0"></span>
+        <span class="page-dot" data-page="1"></span>
+        <span class="page-dot" data-page="2"></span>
+    </div>
+
+    <!-- Tombol Navigasi -->
+    <div class="nav-button" id="prevBtn">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+    <div class="nav-button" id="nextBtn">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+
+    <!-- Halaman 1: Beranda -->
+    <section id="beranda" class="page">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Halo, Saya <span class="highlight">Hanz</span></h1>
+                    <p class="subtitle">Pro Player • Siswa Kelas 7A • Content Creator</p>
+                    
+                    <ul class="info-list">
+                        <li><i class="fas fa-user"></i> 13 tahun, TW 14</li>
+                        <li><i class="fas fa-school"></i> SMPN 1 Dukuhseti</li>
+                        <li><i class="fas fa-gamepad"></i> Pro Player Game</li>
+                        <li><i class="fas fa-graduation-cap"></i> Kelas 7A</li>
+                        <li><i class="fab fa-tiktok"></i> TikTok: @hannloplop1</li>
+                    </ul>
+                    
+                    <p>Saya seorang siswa SMP yang memiliki passion di dunia gaming dan teknologi. Saya berkomitmen untuk menjadi pemain profesional sekaligus berprestasi di sekolah. Saya juga aktif membuat konten gaming di TikTok!</p>
+                    
+                    <a href="#tentang" class="cta-button">Pelajari Lebih Lanjut</a>
+                    <a href="https://www.tiktok.com/@hannloplop1" target="_blank" class="tiktok-button">
+                        <i class="fab fa-tiktok"></i> Follow TikTok Saya
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=686&q=80" alt="Foto Hanz" class="profile-img">
+                    <a href="https://www.tiktok.com/@hannloplop1" target="_blank" class="tiktok-floating">
+                        <i class="fab fa-tiktok"></i> @hannloplop1
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 2: Tentang Saya -->
+    <section id="tentang" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h2>Tentang Saya</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Profil Akademik</h3>
+                    <p>Saya adalah siswa kelas 7A di SMPN 1 Dukuhseti. Saat ini berusia 13 tahun dengan dikit lagi 14. Saya selalu berusaha untuk menjaga keseimbangan antara hobi gaming saya.</p>
+                </div>
+                
+                <div class="about-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Pro Player Gaming</h3>
+                    <p>sebagai pro player Free Fire, Saya telah melewati masa masa kesusahan dan berjuang sendiri sampe ke titik dimana saya juara 1 turnamen Free Fire dengan berbagai rintangan, taktikku bermain dengan sangat ganas untuk dapat mengkill musuh dengan mudah.</p>
+                </div>
+                
+                <div class="about-card">
+                    <i class="fab fa-tiktok"></i>
+                    <h3>Content Creator TikTok</h3>
+                    <p>Bantu Follow Tiktok Saya Untuk Konten Menarik Lainnya! @hannloplop1</p>
+                    <a href="https://www.tiktok.com/@hannloplop1" target="_blank" style="color: var(--biru); text-decoration: none; font-weight: 600; margin-top: 10px; display: inline-block;">
+                        <i class="fab fa-tiktok"></i> Kunjungi TikTok Saya
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Halaman 3: Prestasi -->
+    <section id="prestasi" class="page">
+        <div class="container">
+            <div class="page-header">
+
+  
